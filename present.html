@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Presenter remote · console presentation</title>
+<!-- The presenters' remote: tap a section to put it on everyone's phone. Open it once as present.html#key=<the presenter key>;
+     the key is then kept on this device only and wiped from the address bar. Without the key the buttons do nothing. -->
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #0a0a0a; --muted: #525252; --panel: #fff; --line: #e5e5e5; --on: #16a34a;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #050505; --ink: #f5f5f5; --muted: #a3a3a3; --panel: #171717; --line: #2a2a2a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--font); }
+  main { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
+  h1 { font-size: 24px; margin: 0 0 4px; } .muted { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  button { font: 600 18px var(--font); min-height: 56px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button:focus-visible { outline: 3px solid #0070d1; outline-offset: 2px; }
+  #list { display: grid; gap: 10px; margin-bottom: 20px; }
+  #list button { text-align: left; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; }
+  #list button.now { background: var(--on); border-color: var(--on); color: #fff; }
+  #list small { font-weight: 400; font-size: 13px; opacity: .8; }
+  .bad { color: #dc2626; } #reset { min-height: 44px; font-size: 15px; width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Presenter remote</h1>
+  <p class="muted" id="info">Connecting…</p>
+  <div class="row"><button id="back">◀ Back</button><button id="next">Next ▶</button></div>
+  <div id="list"></div>
+  <button id="reset">Start again (phones go back to the welcome)</button>
+</main>
+<script>
+'use strict';
+{
+  const IDS = [['welcome', 'Welcome'], ['sony', 'Sony · PlayStation'], ['microsoft', 'Microsoft · Xbox'], ['nintendo', 'Nintendo · Switch'], ['share', 'Who leads?']];
+  const $ = (id) => document.getElementById(id);
+  const m = location.hash.match(/key=([^&]+)/);
+  if (m) { try { localStorage.setItem('presenterKey', decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  let key = ''; try { key = localStorage.getItem('presenterKey') || ''; } catch (e) {}
+  let st = { now: 'welcome', seen: ['welcome'], phones: 0 }, live = false, note = '';
+  const draw = () => {
+    $('list').innerHTML = IDS.map(([id, name], i) => `<button data-id="${id}" class="${st.now === id ? 'now' : ''}">${i + 1}. ${name}<small>${st.now === id ? 'on phones now' : st.seen.includes(id) ? 'unlocked' : ''}</small></button>`).join('');
+    const phones = st.phones || 0, L = st.langs || {};
+    $('info').innerHTML = (key ? '' : '<span class="bad">No presenter key on this device: open the link with #key=… once.</span> ') +
+      (live ? `${phones} phone${phones === 1 ? '' : 's'} following: 中文 ${L.zh || 0} · English ${L.en || 0} · हिन्दी ${L.hi || 0} · Hausa ${L.ha || 0}.` : 'Reconnecting…') + (note ? ` <span class="bad">${note}</span>` : '');
+  };
+  const API = 'console-presentation.educational-content-creator.workers.dev';
+  const send = (body) => fetch('https://' + API + '/api/go', { method: 'POST', headers: { 'content-type': 'application/json', 'X-Key': key }, body: JSON.stringify(body) })
+    .then((r) => { note = r.ok ? '' : r.status === 403 ? 'Key not accepted.' : 'Could not change it.'; return r.ok ? r.json() : null; })
+    .then((s) => { if (s) st = s; draw(); }).catch(() => { note = 'No connection.'; draw(); });
+  const step = (d) => { const i = IDS.findIndex(([id]) => id === st.now), j = Math.max(0, Math.min(IDS.length - 1, i + d)); if (j !== i) send({ go: IDS[j][0] }); };
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) send({ go: b.dataset.id }); });
+  $('next').onclick = () => step(1); $('back').onclick = () => step(-1);
+  $('reset').onclick = () => { if (confirm('Send every phone back to the welcome and lock the sections again?')) send({ reset: true }); };
+  document.addEventListener('keydown', (e) => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); } });
+  let wait = 1000;
+  (function connect() {
+    const ws = new WebSocket('wss://' + API + '/api/live?role=presenter');
+    ws.onopen = () => { live = true; wait = 1000; draw(); };
+    ws.onmessage = (e) => { try { st = JSON.parse(e.data); draw(); } catch (x) {} };
+    ws.onclose = () => { live = false; draw(); setTimeout(connect, wait); wait = Math.min(wait * 2, 10000); };
+  })();
+  draw();
+}
+</script>
+</body>
+</html>
