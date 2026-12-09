@@ -45,6 +45,11 @@
   .bar .track { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 6px; } .bar b { font-variant-numeric: tabular-nums; }
   .chart p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+  .stat { transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease, transform .35s ease; }
+  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); transform: scale(1.015); }
+  .stat.dim { opacity: .5; }
+  .here { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; background: var(--focus); border-radius: 99px; padding: 2px 9px; margin-bottom: 8px; }
+  @media (prefers-color-scheme: dark) { .here { color: #050505; } }
   .now { animation: arrive .5s ease both; }
   @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .fresh { display: inline-block; font-size: 13px; font-weight: 600; color: #fff; background: #16a34a; border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; }
@@ -55,7 +60,7 @@
   summary::after { content: "+"; color: var(--muted); } details[open] summary::after { content: "–"; }
   details > div { padding: 0 16px 6px; } details h2 { display: none; }
   #words { transition: opacity .18s ease; } #words.swap { opacity: 0; }
-  @media (prefers-reduced-motion: reduce) { #words { transition: none; } .now { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #words { transition: none; } .now { animation: none; } .stat { transition: none; } .stat.on { transform: none; } }
 </style>
 </head>
 <body>
@@ -86,18 +91,18 @@
     en: { choose: 'Choose your language', host: 'Digital Business · the console industry', title: 'Welcome to our presentation',
       sub: 'Sony, Microsoft and Nintendo: how three companies compete for the living room.', sony: 'Maker of PlayStation', microsoft: 'Maker of Xbox',
       nintendo: 'Maker of the Nintendo Switch', doc: 'Welcome · console presentation', live: 'Live', connecting: 'Connecting…', earlier: 'Earlier in the talk',
-      more: 'More facts will appear here as we present. You can put your phone down until then.', official: 'Official figure', est: 'Estimate', fresh: 'Just now' },
+      more: 'More facts will appear here as we present. You can put your phone down until then.', official: 'Official figure', est: 'Estimate', fresh: 'Just now', here: 'Talking about this now' },
     zh: { choose: '选择语言', host: '数字商务 · 游戏主机行业', title: '欢迎观看我们的演示', sub: '索尼、微软和任天堂：三家公司如何争夺客厅。',
       sony: 'PlayStation 的制造商', microsoft: 'Xbox 的制造商', nintendo: 'Nintendo Switch 的制造商', doc: '欢迎 · 游戏主机演示', live: '同步中', connecting: '正在连接…',
-      earlier: '前面的内容', more: '我们讲解时，更多数据会出现在这里。在那之前，您可以先放下手机。', official: '官方数据', est: '估计值', fresh: '刚刚更新' },
+      earlier: '前面的内容', more: '我们讲解时，更多数据会出现在这里。在那之前，您可以先放下手机。', official: '官方数据', est: '估计值', fresh: '刚刚更新', here: '正在讲这一点' },
     hi: { choose: 'अपनी भाषा चुनें', host: 'डिजिटल बिज़नेस · कंसोल उद्योग', title: 'हमारी प्रस्तुति में आपका स्वागत है',
       sub: 'सोनी, माइक्रोसॉफ्ट और निनटेंडो: तीन कंपनियाँ लिविंग रूम के लिए कैसे प्रतिस्पर्धा करती हैं।', sony: 'PlayStation के निर्माता', microsoft: 'Xbox के निर्माता',
       nintendo: 'Nintendo Switch के निर्माता', doc: 'स्वागत · कंसोल प्रस्तुति', live: 'लाइव', connecting: 'जुड़ रहा है…', earlier: 'प्रस्तुति में पहले',
-      more: 'जैसे-जैसे हम प्रस्तुत करेंगे, और तथ्य यहाँ दिखेंगे। तब तक आप अपना फ़ोन रख सकते हैं।', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', fresh: 'अभी-अभी' },
+      more: 'जैसे-जैसे हम प्रस्तुत करेंगे, और तथ्य यहाँ दिखेंगे। तब तक आप अपना फ़ोन रख सकते हैं।', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', fresh: 'अभी-अभी', here: 'अभी इसी पर बात हो रही है' },
     ha: { choose: 'Zaɓi harshenka', host: 'Kasuwancin Dijital · masana’antar na’urorin wasa', title: 'Barka da zuwa gabatarwarmu',
       sub: 'Sony, Microsoft da Nintendo: yadda kamfanoni uku ke fafatawa a falo.', sony: 'Mai ƙera PlayStation', microsoft: 'Mai ƙera Xbox',
       nintendo: 'Mai ƙera Nintendo Switch', doc: 'Barka da zuwa · gabatarwar na’urorin wasa', live: 'Kai tsaye', connecting: 'Ana haɗawa…', earlier: 'A baya a gabatarwar',
-      more: 'Ƙarin bayanai za su bayyana a nan yayin da muke gabatarwa. Kuna iya ajiye wayarku har zuwa lokacin.', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', fresh: 'Yanzu-yanzu' },
+      more: 'Ƙarin bayanai za su bayyana a nan yayin da muke gabatarwa. Kuna iya ajiye wayarku har zuwa lokacin.', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', fresh: 'Yanzu-yanzu', here: 'Muna magana a kan wannan yanzu' },
   };
   const L = (o, l) => (o && (o[l] || o.en)) || '';
   const S30 = { en: '30 Sep 2026', zh: '2026年9月30日', hi: '30 सितंबर 2026', ha: '30 ga Satumba 2026' };
@@ -110,6 +115,28 @@
         m: { en: 'Sony, updated 2024', zh: '索尼，2024年更新', hi: 'सोनी, 2024 में अपडेट', ha: 'Sony, an sabunta a 2024' }, ok: 1 },
       { v: { en: '127M', zh: '1.27亿', hi: '12.7 करोड़', ha: 'miliyan 127' }, l: { en: 'monthly active PlayStation accounts', zh: '每月活跃 PlayStation 账户', hi: 'हर महीने सक्रिय PlayStation खाते', ha: 'asusun PlayStation masu aiki a kowane wata' },
         m: { en: 'Sep 2026', zh: '2026年9月', hi: 'सितंबर 2026', ha: 'Satumba 2026' }, ok: 1 } ] },
+    // The three PlayStation card slides (sony/cards/points.json). The slides step through the cards: phone: sony-platform-1, -2, -3.
+    { id: 'sony-platform', logo: 'ps', title: { en: 'PlayStation · Platform', zh: 'PlayStation · 平台', hi: 'PlayStation · प्लेटफ़ॉर्म', ha: 'PlayStation · Dandali' }, stats: [
+      { v: { en: '127M', zh: '1.27亿', hi: '12.7 करोड़', ha: 'miliyan 127' }, l: { en: 'monthly active PlayStation accounts', zh: '每月活跃 PlayStation 账户', hi: 'हर महीने सक्रिय PlayStation खाते', ha: 'asusun PlayStation masu aiki a kowane wata' },
+        m: { en: 'Sep 2026', zh: '2026年9月', hi: 'सितंबर 2026', ha: 'Satumba 2026' }, ok: 1 },
+      { v: { en: '39M+', zh: '3,900万+', hi: '3.9 करोड़+', ha: 'miliyan 39+' }, l: { en: 'played GTA VI on PS5 in its first 4 days', zh: '首发4天内在 PS5 上玩《GTA VI》的人数', hi: 'पहले 4 दिनों में PS5 पर GTA VI खेला', ha: 'sun buga GTA VI a PS5 a kwanaki 4 na farko' },
+        m: { en: 'the biggest PlayStation launch, Sony says', zh: '索尼称这是 PlayStation 史上最大的首发', hi: 'सोनी के अनुसार PlayStation का सबसे बड़ा लॉन्च', ha: 'ƙaddamarwa mafi girma a tarihin PlayStation, in ji Sony' }, ok: 1 },
+      { v: { en: '2.2M', zh: '220万', hi: '22 लाख', ha: 'miliyan 2.2' }, l: { en: 'PS Now cloud subscribers in 2020', zh: '2020年 PS Now 云游戏订阅用户', hi: '2020 में PS Now क्लाउड सब्सक्राइबर', ha: 'masu biyan kuɗin PS Now na girgije a 2020' },
+        m: { en: 'a miss: Game Pass already had 10M+', zh: '一次失手：Game Pass 当时已有1,000万+', hi: 'एक चूक: Game Pass के पास तब 1 करोड़+ थे', ha: 'kuskure: Game Pass na da miliyan 10+ a lokacin' }, ok: 1 } ] },
+    { id: 'sony-ecrm', logo: 'ps', title: { en: 'PlayStation · e-CRM', zh: 'PlayStation · 电子客户关系管理', hi: 'PlayStation · e-CRM (ग्राहक संबंध)', ha: 'PlayStation · e-CRM (alaƙa da abokan ciniki)' }, stats: [
+      { v: { en: '47.4M', zh: '4,740万', hi: '4.74 करोड़', ha: 'miliyan 47.4' }, l: { en: 'PS Plus members', zh: 'PS Plus 会员', hi: 'PS Plus सदस्य', ha: 'membobin PS Plus' },
+        m: { en: 'Sony’s last count, Mar 2023', zh: '索尼最近一次公布，2023年3月', hi: 'सोनी की आख़िरी गिनती, मार्च 2023', ha: 'ƙidayar Sony ta ƙarshe, Maris 2023' }, ok: 1 },
+      { v: { en: '~8', zh: '约8款', hi: 'लगभग 8', ha: 'kusan 8' }, l: { en: 'games sold per PS4 and PS5 console', zh: '每台 PS4 和 PS5 主机对应卖出的游戏数', hi: 'हर PS4 और PS5 कंसोल पर बिके गेम', ha: 'wasannin da aka sayar ga kowace na’urar PS4 da PS5' },
+        m: { en: 'a library you’d leave behind', zh: '换平台就得丢下的游戏库', hi: 'एक गेम-संग्रह जो छोड़ना पड़ेगा', ha: 'tarin wasannin da za ka bari a baya' }, ok: 0 },
+      { v: { en: '~30%', zh: '约30%', hi: 'लगभग 30%', ha: 'kusan 30%' }, l: { en: 'Sony’s cut of PlayStation Store sales', zh: '索尼从 PlayStation Store 销售中的抽成', hi: 'PlayStation Store की बिक्री में सोनी का हिस्सा', ha: 'kason Sony daga tallace-tallacen PlayStation Store' },
+        m: { en: 'the standard console rate', zh: '主机行业的标准比例', hi: 'कंसोल की आम दर', ha: 'adadin da aka saba a na’urorin wasa' }, ok: 0 } ] },
+    { id: 'sony-valuechain', logo: 'ps', title: { en: 'PlayStation · Value chain: digital', zh: 'PlayStation · 价值链：数字化', hi: 'PlayStation · वैल्यू चेन: डिजिटल', ha: 'PlayStation · Sarkar ƙima: dijital' }, stats: [
+      { v: { en: '78%', zh: '78%', hi: '78%', ha: '78%' }, l: { en: 'of full games bought as downloads', zh: '完整游戏以下载方式购买的比例', hi: 'पूरे गेम डाउनलोड करके ख़रीदे गए', ha: 'na cikakkun wasanni an saye su ta hanyar saukarwa' },
+        m: { en: 'PlayStation, Jul–Sep 2026', zh: 'PlayStation，2026年7–9月', hi: 'PlayStation, जुलाई–सितंबर 2026', ha: 'PlayStation, Yuli–Satumba 2026' }, ok: 1 },
+      { v: { en: '+19.5%', zh: '+19.5%', hi: '+19.5%', ha: '+19.5%' }, l: { en: 'PlayStation network revenue', zh: 'PlayStation 网络服务收入', hi: 'PlayStation नेटवर्क की कमाई', ha: 'kuɗin shigar hanyar sadarwar PlayStation' },
+        m: { en: 'while PS5s shipped fell 35%, Jul–Sep 2026', zh: '同期 PS5 出货量下降35%，2026年7–9月', hi: 'जबकि PS5 की खेप 35% गिरी, जुलाई–सितंबर 2026', ha: 'yayin da PS5 da aka tura suka ragu da 35%, Yuli–Satumba 2026' }, ok: 1 },
+      { v: { en: '390K+', zh: '39万+', hi: '3.9 लाख+', ha: 'dubu 390+' }, l: { en: 'signed a petition to keep discs', zh: '人签署请愿，要求保留光盘', hi: 'लोगों ने डिस्क बचाने की याचिका पर हस्ताक्षर किए', ha: 'sun sa hannu a takardar koke don a ci gaba da faya-fayai' },
+        m: { en: 'Sony still goes disc-free from Jan 2028', zh: '索尼仍将从2028年1月起不再发行光盘', hi: 'फिर भी सोनी जनवरी 2028 से डिस्क बंद करेगा', ha: 'duk da haka Sony za ta daina faya-fayai daga Janairu 2028' } } ] },
     { id: 'microsoft', logo: 'xbox', title: { en: 'Microsoft · Xbox', zh: '微软 · Xbox', hi: 'माइक्रोसॉफ्ट · Xbox', ha: 'Microsoft · Xbox' }, stats: [
       { v: { en: '$21.79bn', zh: '217.9亿美元', hi: '$21.79 अरब', ha: 'dala biliyan 21.79' }, l: { en: 'Xbox revenue in a year', zh: 'Xbox 年收入', hi: 'एक साल में Xbox की कमाई', ha: 'kuɗin shigar Xbox a shekara guda' },
         m: { en: 'year to June 2026', zh: '截至2026年6月的财年', hi: 'जून 2026 तक का साल', ha: 'shekarar da ta ƙare a Yuni 2026' }, ok: 1 },
@@ -135,30 +162,34 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const logo = (n) => (n ? CONSOLES.svg(n).outerHTML : '');
   let lang = 'en', state = { now: 'welcome', seen: ['welcome'] }, freshUntil = 0, shown = null;
+  // "sony-platform-2" means: section sony-platform, card 2 is the one being talked about. A plain id shows the section with no card picked.
+  const split = (id) => { const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: +m[2] } : { id, step: 0 }; };
 
-  function sectionHTML(s, l) {
+  function sectionHTML(s, l, step = 0) {
     const t = T[l];
     if (s.id === 'welcome') return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><div class="cards">` +
       [['ps', 'Sony', 'sony'], ['xbox', 'Microsoft', 'microsoft'], ['switch', 'Nintendo', 'nintendo']]
         .map(([g, n, k]) => `<div class="card"><span>${logo(g)}</span><div><b>${n}</b><small>${esc(t[k])}</small></div></div>`).join('') + '</div>';
     let h = `<h2>${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.title, l))}</h2>`;
-    if (s.stats) h += '<div class="stats">' + s.stats.map((x) => `<div class="stat"><div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
-      `<div class="m">${esc(L(x.m, l))}<span class="tag">${esc(x.ok ? t.official : t.est)}</span></div></div>`).join('') + '</div>';
+    if (s.stats) h += '<div class="stats">' + s.stats.map((x, i) => { const on = step === i + 1;
+      return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}>${on ? `<span class="here">${esc(t.here)}</span>` : ''}<div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
+      (x.m ? `<div class="m">${esc(L(x.m, l))}${x.ok === undefined ? '' : `<span class="tag">${esc(x.ok ? t.official : t.est)}</span>`}</div>` : '') + '</div>'; }).join('') + '</div>';
     if (s.charts) h += '<div class="stats">' + s.charts.map((c) => `<div class="chart"><h3>${esc(L(c.h, l))}</h3>` +
       c.bars.map(([n, g, v]) => `<div class="bar"><span>${esc(n)}</span><b>${v.toFixed(1)}%</b><div class="track"><div class="fill" style="width:${v}%;background:${CONSOLES.brand[g]}"></div></div></div>`).join('') +
       `<p>${esc(L(c.p, l))}</p></div>`).join('') + '</div>';
     return h;
   }
   function render(arrived) {
-    const l = lang, t = T[l], cur = SECTIONS.find((s) => s.id === state.now) || SECTIONS[0];
+    const l = lang, t = T[l], at = split(state.now), cur = SECTIONS.find((s) => s.id === at.id) || SECTIONS[0];
+    const seen = new Set(state.seen.map((x) => split(x).id));
     const now = $('now');
-    now.innerHTML = (Date.now() < freshUntil && cur.id !== 'welcome' ? `<span class="fresh">${esc(t.fresh)}</span>` : '') + sectionHTML(cur, l);
+    now.innerHTML = (Date.now() < freshUntil && cur.id !== 'welcome' ? `<span class="fresh">${esc(t.fresh)}</span>` : '') + sectionHTML(cur, l, at.step);
     if (arrived) { now.classList.remove('now'); void now.offsetWidth; now.classList.add('now'); }
-    const past = SECTIONS.filter((s) => s.id !== cur.id && state.seen.includes(s.id));
+    const past = SECTIONS.filter((s) => s.id !== cur.id && seen.has(s.id));
     $('earlier').hidden = !past.length;
     const open = new Set([...document.querySelectorAll('#past details[open]')].map((d) => d.dataset.id));
     $('past').innerHTML = past.reverse().map((s) => `<details data-id="${s.id}"${open.has(s.id) ? ' open' : ''}><summary>${esc(s.id === 'welcome' ? t.title : L(s.title, l))}</summary><div>${sectionHTML(s, l)}</div></details>`).join('');
-    $('more').hidden = SECTIONS.every((s) => state.seen.includes(s.id));
+    $('more').hidden = SECTIONS.every((s) => seen.has(s.id));
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
     $('status').lastElementChild.textContent = $('status').classList.contains('on') ? t.live : t.connecting;
   }
@@ -169,11 +200,13 @@
   };
   function take(s) {
     if (!s || typeof s.now !== 'string' || !Array.isArray(s.seen)) return;
-    const moved = shown !== null && s.now !== shown;
+    const moved = shown !== null && split(s.now).id !== split(shown).id, stepped = !moved && shown !== null && s.now !== shown;
     state = { now: s.now, seen: s.seen.filter((x) => typeof x === 'string') };
     if (moved) { freshUntil = Date.now() + 20000; setTimeout(() => render(false), 20500); }
     shown = s.now; render(moved);
-    if (moved) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (moved && !split(s.now).step) window.scrollTo({ top: 0, behavior: calm });
+    else if (moved || stepped) { const c = document.querySelector('#now .stat.on'); if (c) c.scrollIntoView({ block: 'center', behavior: calm }); }
   }
   const online = (on) => { $('status').classList.toggle('on', on); $('status').lastElementChild.textContent = on ? T[lang].live : T[lang].connecting; };
   // Live link: a WebSocket hears each change at once; a slow poll covers phones that drop it (sleep, weak signal).
