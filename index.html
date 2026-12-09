@@ -45,26 +45,36 @@
   .bar .track { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 6px; } .bar b { font-variant-numeric: tabular-nums; }
   .chart p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
-  .stat { transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease, background-color .35s ease, transform .35s ease; }
-  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); transform: scale(1.015); background: #e8f2fd; }
+  /* Calm changes: a card step only fades that card's highlight in (nothing is rebuilt, nothing moves); every space is kept */
+  .stat { transition: opacity .4s ease-out, box-shadow .4s ease-out, border-color .4s ease-out, background-color .4s ease-out; }
+  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); background: #e8f2fd; }
   .stat.on .v { color: var(--focus); }   /* PlayStation blue, as on the card slides */
   @media (prefers-color-scheme: dark) { .stat.on { background: #0d1c2e; } }
   .stat.dim { opacity: .5; }
-  .here { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; background: var(--focus); border-radius: 99px; padding: 2px 9px; margin-bottom: 8px; }
+  .here { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; background: var(--focus); border-radius: 99px; padding: 2px 9px; margin-bottom: 8px; opacity: 0; transition: opacity .4s ease-out; }
+  .stat.on .here { opacity: 1; }   /* the label's line is always there on card pages, so lighting a card never pushes the others down */
   @media (prefers-color-scheme: dark) { .here { color: #050505; } }
   .now { animation: arrive .5s ease both; }
   @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .fresh { display: inline-block; font-size: 13px; font-weight: 600; color: #fff; background: #16a34a; border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; }
+  .freshslot { height: 34px; }   /* "Just now" has its own space, so it fades away after 20 s without moving anything */
+  .fresh { display: inline-block; font-size: 13px; font-weight: 600; color: #fff; background: #16a34a; border-radius: 99px; padding: 2px 10px; animation: fresh 20s linear forwards; }
+  @keyframes fresh { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
   .wait { font-size: 15px; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; margin: 6px 0 30px; }
   .earlier > p { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; margin: 0 0 10px; }
   details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); margin-bottom: 10px; }
   summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
   summary::after { content: "+"; color: var(--muted); } details[open] summary::after { content: "–"; }
   details > div { padding: 0 16px 6px; } details h2 { display: none; }
-  h1.closing { font-size: clamp(40px, 12vw, 56px); margin: 18px 0 16px; }
+  h1.closing { font-size: clamp(40px, 12vw, 56px); margin: 18px 0 16px; min-height: 2.16em; transition: opacity .3s ease-out; }   /* room for two lines, so each line keeps the logos still */
+  h1.closing.out { opacity: 0; transition: opacity .2s ease-in; }
+  .sub.thanks { opacity: 0; transition: opacity .4s ease-out; } .sub.thanks.on { opacity: 1; }
   .logos.closing { gap: 22px; margin: 8px 0 28px; } .logos.closing span { height: 34px; }
-  #words { transition: opacity .18s ease; } #words.swap { opacity: 0; }
-  @media (prefers-reduced-motion: reduce) { #words { transition: none; } .now { animation: none; } .stat { transition: none; } .stat.on { transform: none; } }
+  /* A new section: the words fade out (200 ms) while the page glides to the top, the new section is drawn unseen, then fades and settles in (400 ms) */
+  #words { transition: opacity .4s cubic-bezier(.2, .7, .2, 1); } #now { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  #words.swap, #words.leave { opacity: 0; transition: opacity .2s ease-in; }
+  #words.enter { opacity: 0; transition: none; } #words.enter #now { transform: translateY(10px); transition: none; }
+  @media (prefers-reduced-motion: reduce) { #words { transition: opacity .25s linear; } #now, #words.enter #now { transform: none; transition: none; }
+    .stat, .here { transition: opacity .25s linear; } .fresh { animation: none; } }
 </style>
 </head>
 <body>
@@ -219,17 +229,18 @@
   // An id that is itself a section wins first, so "microsoft-1" is that page, and "microsoft-1-2" is its card 2.
   const split = (id) => { if (SECTIONS.some((s) => s.id === id)) return { id, step: 0 }; const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: +m[2] } : { id, step: 0 }; };
 
-  function sectionHTML(s, l, step = 0) {
+  function sectionHTML(s, l, step = 0, live = false) {   // live: the section on now, whose card pages keep a line for "Talking about this now"
     const t = T[l];
     if (s.id === 'welcome') return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><div class="cards">` +
       [['ps', 'Sony', 'sony'], ['xbox', 'Microsoft', 'microsoft'], ['switch', 'Nintendo', 'nintendo']]
         .map(([g, n, k]) => `<div class="card"><span>${logo(g)}</span><div><b>${n}</b><small>${esc(t[k])}</small></div></div>`).join('') + '</div>';
     if (s.lines) { const k = Math.min(s.lines.length, Math.max(1, step));   // the closing: one line at a time, the maker logos under it
-      return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1>` + (k === s.lines.length ? `<p class="sub">${esc(L(s.thanks, l))}</p>` : '') +
+      return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1><p class="sub thanks${k === s.lines.length ? ' on' : ''}">${esc(L(s.thanks, l))}</p>` +
         `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`; }
     let h = `<h2>${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.title, l))}</h2>`;
+    const row = live && s.id.includes('-');   // card pages (sony-platform, microsoft-1, …) step through their cards; the overview pages do not
     if (s.stats) h += '<div class="stats">' + s.stats.map((x, i) => { const on = step === i + 1;
-      return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}>${on ? `<span class="here">${esc(t.here)}</span>` : ''}<div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
+      return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}>${row || on ? `<span class="here">${esc(t.here)}</span>` : ''}<div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
       (x.m ? `<div class="m">${esc(L(x.m, l))}${x.ok === undefined ? '' : `<span class="tag">${esc(x.ok ? t.official : t.est)}</span>`}</div>` : '') + '</div>'; }).join('') + '</div>';
     if (s.charts) h += '<div class="stats">' + s.charts.map((c) => `<div class="chart"><h3>${esc(L(c.h, l))}</h3>` +
       c.bars.map(([n, g, v]) => `<div class="bar"><span>${esc(n)}</span><b>${v.toFixed(1)}%</b><div class="track"><div class="fill" style="width:${v}%;background:${CONSOLES.brand[g]}"></div></div></div>`).join('') +
@@ -240,8 +251,7 @@
     const l = lang, t = T[l], at = split(state.now), cur = SECTIONS.find((s) => s.id === at.id) || SECTIONS[0];
     const seen = new Set(state.seen.map((x) => split(x).id));
     const now = $('now');
-    now.innerHTML = (Date.now() < freshUntil && cur.id !== 'welcome' ? `<span class="fresh">${esc(t.fresh)}</span>` : '') + sectionHTML(cur, l, at.step);
-    if (arrived) { now.classList.remove('now'); void now.offsetWidth; now.classList.add('now'); }
+    now.innerHTML = (cur.id !== 'welcome' ? `<div class="freshslot">${arrived && Date.now() < freshUntil ? `<span class="fresh">${esc(t.fresh)}</span>` : ''}</div>` : '') + sectionHTML(cur, l, at.step, true);
     const past = SECTIONS.filter((s) => s.id !== cur.id && seen.has(s.id));
     $('earlier').hidden = !past.length;
     const open = new Set([...document.querySelectorAll('#past details[open]')].map((d) => d.dataset.id));
@@ -255,15 +265,45 @@
     if (fade) { $('words').classList.add('swap'); setTimeout(go, 180); } else go();
     try { localStorage.setItem('consoleLang', l); } catch (e) {}
   };
+  // Calm changes: a card step only moves the highlight; a new section crossfades in at the top.
+  let drawn = null, busy = false;   // drawn: the section and card on screen; busy: a section change is under way (later news waits for it)
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stepTo(step) {   // light card <step> in place: nothing is redrawn, so only its highlight fades in and the others' fade out
+    const cards = [...document.querySelectorAll('#now .stat')];
+    cards.forEach((c, i) => { const on = step === i + 1; c.classList.toggle('on', on); c.classList.toggle('dim', !!step && !on);
+      if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    const sec = SECTIONS.find((s) => s.id === drawn.id), h = document.querySelector('#now h1.closing');
+    if (sec && sec.lines && h) {   // the closing: the line fades out, changes, and fades back in; its space is kept
+      const k = Math.min(sec.lines.length, Math.max(1, step)), th = document.querySelector('#now .thanks');
+      h.classList.add('out');
+      setTimeout(() => { h.textContent = L(sec.lines[k - 1], lang); if (th) th.classList.toggle('on', k === sec.lines.length); h.classList.remove('out'); }, still() ? 0 : 210);
+      return;
+    }
+    const c = cards[step - 1];   // scroll only if that card is not already in view, and only as far as needed
+    if (c) { const r = c.getBoundingClientRect(); if (r.top < 8 || r.bottom > innerHeight - 8) c.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); }
+  }
+  function sync() {
+    if (busy) return;
+    const at = split(state.now);
+    if (drawn === null) { render(false); drawn = at; return; }                                          // first news: just show it
+    if (drawn.id === at.id) { if (drawn.step !== at.step) { stepTo(at.step); drawn = at; } return; }  // same section: move the highlight
+    busy = true; const w = $('words'), t0 = performance.now();                                          // new section
+    w.classList.add('leave');
+    if (scrollY > 0 && !still()) window.scrollTo({ top: 0, behavior: 'smooth' });   // with reduced motion the jump to the top waits until the words are hidden
+    const swap = () => {   // once the words are out of sight and the page is at the top (or after 0.6 s at most)
+      if (performance.now() - t0 < 210 || (scrollY > 1 && performance.now() - t0 < 600)) { requestAnimationFrame(swap); return; }
+      if (scrollY > 1) window.scrollTo(0, 0);
+      freshUntil = Date.now() + 20000; render(true); drawn = split(state.now);
+      w.classList.add('enter'); w.classList.remove('leave'); void w.offsetWidth; w.classList.remove('enter');
+      setTimeout(() => { busy = false; sync(); }, 420);
+    };
+    requestAnimationFrame(swap);
+  }
   function take(s) {
     if (!s || typeof s.now !== 'string' || !Array.isArray(s.seen)) return;
-    const moved = shown !== null && split(s.now).id !== split(shown).id, stepped = !moved && shown !== null && s.now !== shown;
-    state = { now: s.now, seen: s.seen.filter((x) => typeof x === 'string') };
-    if (moved) { freshUntil = Date.now() + 20000; setTimeout(() => render(false), 20500); }
-    shown = s.now; render(moved);
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    if (moved && !split(s.now).step) window.scrollTo({ top: 0, behavior: calm });
-    else if (moved || stepped) { const c = document.querySelector('#now .stat.on'); if (c) c.scrollIntoView({ block: 'center', behavior: calm }); }
+    if (shown !== null && s.now === state.now && s.seen.length === state.seen.length) return;   // nothing new (the slow poll repeats itself)
+    state = { now: s.now, seen: s.seen.filter((x) => typeof x === 'string') }; shown = s.now;
+    sync();
   }
   const online = (on) => { $('status').classList.toggle('on', on); $('status').lastElementChild.textContent = on ? T[lang].live : T[lang].connecting; };
   // Live link: a WebSocket hears each change at once; a slow poll covers phones that drop it (sleep, weak signal).
