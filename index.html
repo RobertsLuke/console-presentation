@@ -61,6 +61,8 @@
   summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
   summary::after { content: "+"; color: var(--muted); } details[open] summary::after { content: "–"; }
   details > div { padding: 0 16px 6px; } details h2 { display: none; }
+  h1.closing { font-size: clamp(40px, 12vw, 56px); margin: 18px 0 16px; }
+  .logos.closing { gap: 22px; margin: 8px 0 28px; } .logos.closing span { height: 34px; }
   #words { transition: opacity .18s ease; } #words.swap { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { #words { transition: none; } .now { animation: none; } .stat { transition: none; } .stat.on { transform: none; } }
 </style>
@@ -146,11 +148,54 @@
         m: { en: 'closed 13 Oct 2023', zh: '2023年10月13日完成', hi: '13 अक्टूबर 2023 को पूरी हुई', ha: 'an kammala 13 ga Oktoba 2023' }, ok: 1 },
       { v: { en: '~37M', zh: '约3,700万台', hi: 'लगभग 3.7 करोड़', ha: 'kusan miliyan 37' }, l: { en: 'Xbox Series X|S shipped', zh: 'Xbox Series X|S 出货量', hi: 'Xbox Series X|S भेजे गए', ha: 'Xbox Series X|S da aka tura shaguna' },
         m: { en: 'mid-2026; Microsoft does not publish this', zh: '2026年年中；微软未公布此数据', hi: '2026 के मध्य तक; माइक्रोसॉफ्ट यह नहीं बताता', ha: 'tsakiyar 2026; Microsoft ba ta bayyana wannan ba' }, ok: 0 } ] },
+    // The three Microsoft card slides (microsoft/cards/points.json, the group's content): phone: microsoft-1, then microsoft-1-1, -2, -3 light each card.
+    { id: 'microsoft-1', logo: 'xbox', title: { en: 'Xbox · Windows and PC', zh: 'Xbox · Windows 与 PC', hi: 'Xbox · Windows और PC', ha: 'Xbox · Windows da PC' }, stats: [
+      { v: { en: '~95%', zh: '约95%', hi: 'लगभग 95%', ha: 'kusan 95%' }, l: { en: 'of Steam players use Windows, and most PC games are built on Microsoft’s DirectX', zh: '的 Steam 玩家使用 Windows，大多数 PC 游戏基于微软的 DirectX 开发', hi: 'Steam खिलाड़ी Windows इस्तेमाल करते हैं, और ज़्यादातर PC गेम माइक्रोसॉफ्ट के DirectX पर बने हैं', ha: 'na ’yan wasan Steam suna amfani da Windows, kuma yawancin wasannin PC an gina su a kan DirectX na Microsoft' },
+        m: { en: 'Steam players, Nov 2025', zh: 'Steam 玩家，2025年11月', hi: 'Steam खिलाड़ी, नवंबर 2025', ha: '’Yan wasan Steam, Nuwamba 2025' } },
+      { v: { en: 'Rivals use Steam', zh: '对手借道 Steam', hi: 'प्रतिद्वंद्वी Steam पर निर्भर', ha: 'Abokan hamayya na amfani da Steam' }, l: { en: 'Sony sells its PC ports through Steam; Nintendo has no PC presence at all', zh: '索尼通过 Steam 销售其 PC 移植版；任天堂在 PC 上完全没有布局', hi: 'सोनी अपने PC संस्करण Steam के ज़रिए बेचता है; निनटेंडो PC पर बिल्कुल नहीं है', ha: 'Sony na sayar da wasanninta na PC ta Steam; Nintendo ba ta da komai a PC ko kaɗan' },
+        m: { en: 'Sony and Nintendo on PC', zh: '索尼和任天堂在 PC 上', hi: 'PC पर सोनी और निनटेंडो', ha: 'Sony da Nintendo a PC' } },
+      { v: { en: '45%+' }, l: { en: 'PC Game Pass revenue growth in a year, and Battle.net gives Microsoft its own PC store', zh: 'PC Game Pass 一年内的收入增长；Battle.net 让微软拥有了自己的 PC 商店', hi: 'एक साल में PC Game Pass की कमाई में बढ़त, और Battle.net से माइक्रोसॉफ्ट के पास अपना PC स्टोर है', ha: 'ƙaruwar kuɗin shigar PC Game Pass a shekara guda, kuma Battle.net ya ba Microsoft shagonta na PC' },
+        m: { en: 'Year on year', zh: '同比', hi: 'पिछले साल की तुलना में', ha: 'idan aka kwatanta da bara' } } ] },
+    { id: 'microsoft-2', logo: 'xbox', title: { en: 'Xbox · The cloud', zh: 'Xbox · 云', hi: 'Xbox · क्लाउड', ha: 'Xbox · Girgije' }, stats: [
+      { v: { en: '60–70%' }, l: { en: 'of global cloud gaming, run on Azure; cloud hours rose 45% in a year', zh: '的全球云游戏运行在 Azure 上；云游戏时长一年增长45%', hi: 'दुनिया की क्लाउड गेमिंग Azure पर चलती है; क्लाउड पर खेलने के घंटे एक साल में 45% बढ़े', ha: 'na wasannin girgije a duniya suna gudana a Azure; awannin wasan girgije sun ƙaru da 45% a shekara guda' },
+        m: { en: 'CMA estimate, 2023', zh: '英国竞争与市场管理局（CMA）估计，2023年', hi: 'CMA का अनुमान, 2023', ha: 'ƙiyasin CMA, 2023' } },
+      { v: { en: '~700,000', zh: '约70万', hi: 'लगभग 7 लाख', ha: 'kusan dubu 700' }, l: { en: 'PlayStation Now subscribers when Sony agreed to explore streaming on Azure', zh: '索尼同意探索在 Azure 上提供串流服务时的 PlayStation Now 订阅用户数', hi: 'PlayStation Now सब्सक्राइबर, जब सोनी Azure पर स्ट्रीमिंग आज़माने को राज़ी हुआ', ha: 'masu biyan kuɗin PlayStation Now lokacin da Sony ta amince ta gwada yawo a Azure' },
+        m: { en: '2019' } },
+      { v: { en: 'Deal blocked', zh: '交易被拦', hi: 'सौदा रोका गया', ha: 'An dakatar da yarjejeniyar' }, l: { en: 'The UK regulator blocked the Activision deal until cloud rights went to Ubisoft', zh: '英国监管机构一度阻止动视交易，直到云游戏权利转给育碧', hi: 'ब्रिटेन के नियामक ने Activision सौदा तब तक रोका, जब तक क्लाउड अधिकार Ubisoft को नहीं दिए गए', ha: 'Mai kula da kasuwa na Birtaniya ya dakatar da yarjejeniyar Activision har sai an ba Ubisoft haƙƙin girgije' },
+        m: { en: '“Powerful position and head start”: CMA, 2023', zh: '“强大的地位和先发优势”：CMA，2023年', hi: '“मज़बूत स्थिति और बढ़त”: CMA, 2023', ha: '“Matsayi mai ƙarfi da fara gaba”: CMA, 2023' } } ] },
+    { id: 'microsoft-3', logo: 'xbox', title: { en: 'Xbox · Not the winner', zh: 'Xbox · 并非赢家', hi: 'Xbox · जीत नहीं मिली', ha: 'Xbox · Ba ita ce ta yi nasara ba' }, stats: [
+      { v: { en: 'Valve takes the cut', zh: '分成归 Valve', hi: 'कमाई Valve की', ha: 'Valve ke karɓar kaso' }, l: { en: 'Microsoft owns the operating system, not the shop: most PC games are bought on Steam', zh: '微软拥有操作系统，却不拥有商店：大多数 PC 游戏都在 Steam 上购买', hi: 'माइक्रोसॉफ्ट ऑपरेटिंग सिस्टम का मालिक है, दुकान का नहीं: ज़्यादातर PC गेम Steam पर ख़रीदे जाते हैं', ha: 'Microsoft ce ke da tsarin aiki, ba shagon ba: ana sayen yawancin wasannin PC a Steam' },
+        m: { en: 'PC games', zh: 'PC 游戏', hi: 'PC गेम', ha: 'Wasannin PC' } },
+      { v: { en: 'Hardware down', zh: '硬件下滑', hi: 'हार्डवेयर में गिरावट', ha: 'Na’urori sun ragu' }, l: { en: 'Most players still buy consoles: Xbox hardware revenue fell in every quarter shown', zh: '大多数玩家仍然购买主机：Xbox 硬件收入在所列每个季度都在下降', hi: 'ज़्यादातर खिलाड़ी अब भी कंसोल ख़रीदते हैं: दिखाई गई हर तिमाही में Xbox हार्डवेयर की कमाई गिरी', ha: 'Yawancin ’yan wasa har yanzu suna sayen na’urorin wasa: kuɗin shigar na’urorin Xbox ya ragu a kowane kwata da aka nuna' },
+        m: { en: 'Apr 2025 to Sep 2026', zh: '2025年4月至2026年9月', hi: 'अप्रैल 2025 से सितंबर 2026', ha: 'Afrilu 2025 zuwa Satumba 2026' } },
+      { v: { en: 'Back to console', zh: '回归主机', hi: 'फिर से कंसोल', ha: 'Komawa ga na’urar wasa' }, l: { en: 'The new CEO “recommits to console” (Project Helix): owning the platforms didn’t deliver', zh: '新任 CEO “重新致力于主机”（Project Helix）：拥有平台并没有带来回报', hi: 'नए CEO ने “कंसोल के प्रति फिर से प्रतिबद्धता” जताई (Project Helix): प्लेटफ़ॉर्म का मालिक होना काम नहीं आया', ha: 'Sabon shugaba ya “sake sadaukar da kai ga na’urar wasa” (Project Helix): mallakar dandamalin bai kawo sakamako ba' },
+        m: { en: 'Project Helix' } } ] },
     { id: 'nintendo', logo: 'switch', title: { en: 'Nintendo · Switch', zh: '任天堂 · Switch', hi: 'निनटेंडो · Switch', ha: 'Nintendo · Switch' }, stats: [
       { v: { en: '157.20M', zh: '1.572亿台', hi: '15.72 करोड़', ha: 'miliyan 157.20' }, l: { en: 'Nintendo Switch shipped', zh: 'Nintendo Switch 出货量', hi: 'Nintendo Switch भेजे गए', ha: 'Nintendo Switch da aka tura shaguna' }, m: S30, ok: 1 },
       { v: { en: '26.35M', zh: '2,635万台', hi: '2.635 करोड़', ha: 'miliyan 26.35' }, l: { en: 'Switch 2 shipped (launched June 2025)', zh: 'Switch 2 出货量（2025年6月发售）', hi: 'Switch 2 भेजे गए (जून 2025 में लॉन्च)', ha: 'Switch 2 da aka tura shaguna (an fitar Yuni 2025)' }, m: S30, ok: 1 },
       { v: { en: '¥2,313.0bn', zh: '2.313万亿日元', hi: '¥2,313 अरब', ha: 'yen biliyan 2,313' }, l: { en: 'Nintendo sales in a year, a record', zh: '任天堂年销售额，创纪录', hi: 'एक साल में निनटेंडो की बिक्री, अब तक की सबसे ज़्यादा', ha: 'tallace-tallacen Nintendo a shekara, mafi girma a tarihi' },
         m: { en: 'year to 31 Mar 2026', zh: '截至2026年3月31日的财年', hi: '31 मार्च 2026 तक का साल', ha: 'shekarar da ta ƙare 31 ga Maris 2026' }, ok: 1 } ] },
+    // The three Nintendo card slides (nintendo/cards/points.json, the group's content): phone: nintendo-1, then nintendo-1-1, -2, -3.
+    { id: 'nintendo-1', logo: 'switch', title: { en: 'Nintendo · Experience', zh: '任天堂 · 经验', hi: 'निनटेंडो · अनुभव', ha: 'Nintendo · Ƙwarewa' }, stats: [
+      { v: { en: 'Mario and Zelda', zh: '马力欧与塞尔达', hi: 'Mario और Zelda', ha: 'Mario da Zelda' }, l: { en: 'Capability: Nintendo developed games such as Super Mario and Legend of Zelda', zh: '能力：任天堂开发了《超级马力欧》和《塞尔达传说》等游戏', hi: 'क्षमता: निनटेंडो ने Super Mario और Legend of Zelda जैसे गेम बनाए', ha: 'Iyawa: Nintendo ta ƙirƙiri wasanni kamar Super Mario da Legend of Zelda' },
+        m: { en: 'Capability', zh: '能力', hi: 'क्षमता', ha: 'Iyawa' } },
+      { v: { en: '62 million', zh: '6,200万台', hi: '6.2 करोड़', ha: 'miliyan 62' }, l: { en: 'NES sold: powerful hardware plus Nintendo’s established titles, then a dominant SNES', zh: 'NES 销量：强大的硬件加上任天堂的知名作品，随后 SNES 称霸市场', hi: 'NES बिके: दमदार हार्डवेयर और निनटेंडो के जाने-माने गेम, फिर SNES का दबदबा', ha: 'NES da aka sayar: na’ura mai ƙarfi tare da sanannun wasannin Nintendo, sannan SNES ta mamaye kasuwa' },
+        m: { en: 'NES' } },
+      { v: { en: '17%' }, l: { en: 'GameCube’s share, as Sony and Microsoft raced for hardcore gamers', zh: 'GameCube 的份额，当时索尼和微软在争夺核心玩家', hi: 'GameCube का हिस्सा, जब सोनी और माइक्रोसॉफ्ट गंभीर गेमर्स के लिए होड़ में थे', ha: 'kason GameCube, yayin da Sony da Microsoft ke fafatawa kan ’yan wasa masu tsanani' },
+        m: { en: '1998–2009, as given', zh: '1998–2009年，按原资料', hi: '1998–2009, जैसा दिया गया', ha: '1998–2009, kamar yadda aka bayar' } } ] },
+    { id: 'nintendo-2', logo: 'switch', title: { en: 'Nintendo · Wii and Switch', zh: '任天堂 · Wii 与 Switch', hi: 'निनटेंडो · Wii और Switch', ha: 'Nintendo · Wii da Switch' }, stats: [
+      { v: { en: '“A mom has to like it”', zh: '“得让妈妈喜欢”', hi: '“माँ को पसंद आना चाहिए”', ha: '“Dole ne uwa ta so shi”' }, l: { en: 'Wii: off the tech roadmap, sold to families with controls casual players could use', zh: 'Wii：跳出技术路线图，面向家庭销售，操作简单，休闲玩家也能上手', hi: 'Wii: तकनीकी होड़ से अलग, परिवारों को बेचा गया, ऐसे कंट्रोल के साथ जो आम खिलाड़ी भी चला सकें', ha: 'Wii: ba ta bi tseren fasaha ba, an sayar da ita ga iyalai da sarrafawa da ’yan wasa na yau da kullum za su iya amfani da shi' },
+        m: { en: 'Satoru Iwata, CEO', zh: '岩田聪，CEO', hi: 'सातोरू इवाता, CEO', ha: 'Satoru Iwata, shugaban kamfani' } },
+      { v: { en: 'Outsold both', zh: '销量超过两者', hi: 'दोनों से ज़्यादा बिका', ha: 'Ya fi su duka kasuwa' }, l: { en: 'The Wii outsold Xbox 360 and PlayStation 3 in its first seven years', zh: 'Wii 在头七年的销量超过了 Xbox 360 和 PlayStation 3', hi: 'Wii अपने पहले सात सालों में Xbox 360 और PlayStation 3 से ज़्यादा बिका', ha: 'Wii ta fi Xbox 360 da PlayStation 3 kasuwa a shekarunta bakwai na farko' },
+        m: { en: 'Wii, from 2006', zh: 'Wii，2006年起', hi: 'Wii, 2006 से', ha: 'Wii, daga 2006' } },
+      { v: { en: 'Handheld + TV', zh: '掌机 + 电视', hi: 'हैंडहेल्ड + टीवी', ha: 'Na hannu + TV' }, l: { en: 'The Switch built on Game Boy and DS, and opened to Unity and Unreal developers', zh: 'Switch 延续了 Game Boy 和 DS 的传统，并向 Unity 和 Unreal 开发者开放', hi: 'Switch ने Game Boy और DS की नींव पर बनाया, और Unity व Unreal डेवलपर्स के लिए दरवाज़े खोले', ha: 'Switch ta ginu a kan Game Boy da DS, kuma ta buɗe ƙofa ga masu haɓaka Unity da Unreal' },
+        m: { en: 'Switch, 2017', zh: 'Switch，2017年' } } ] },
+    { id: 'nintendo-3', logo: 'switch', title: { en: 'Nintendo · In short', zh: '任天堂 · 小结', hi: 'निनटेंडो · संक्षेप में', ha: 'Nintendo · A taƙaice' }, stats: [
+      { v: { en: '86% v 53%', zh: '86% 对 53%', hi: '86% बनाम 53%', ha: '86% da 53%' }, l: { en: 'of teenagers spend on gaming in a typical month, against over-50s', zh: '青少年与50岁以上人群中，在普通月份为游戏花钱的比例', hi: 'किशोर बनाम 50 से ऊपर के लोग: आम महीने में गेमिंग पर ख़र्च करने वालों का हिस्सा', ha: 'matasa da masu shekaru sama da 50: kason masu kashe kuɗi kan wasanni a wata na yau da kullum' },
+        m: { en: 'Bain & Company, 2026' } },
+      { v: { en: 'Online from 2017', zh: '2017年才上线', hi: '2017 से ऑनलाइन', ha: 'Kan layi daga 2017' }, l: { en: 'Switch Online came late, with no cross-play for FIFA and no Twitch', zh: 'Switch Online 来得晚，FIFA 没有跨平台联机，也没有 Twitch', hi: 'Switch Online देर से आया, FIFA में क्रॉस-प्ले नहीं और Twitch भी नहीं', ha: 'Switch Online ta zo a makare, babu wasa tare da wasu na’urori a FIFA kuma babu Twitch' },
+        m: { en: 'EA' } },
+      { v: { en: '$3.8bn in a day', zh: '一天38亿美元', hi: 'एक दिन में $3.8 अरब', ha: 'dala biliyan 3.8 a rana ɗaya' }, l: { en: 'GTA VI, on Xbox and PlayStation only; mobile growth is set to outpace consoles', zh: '《GTA VI》只登陆 Xbox 和 PlayStation；移动游戏的增长预计将超过主机', hi: 'GTA VI सिर्फ़ Xbox और PlayStation पर; मोबाइल की बढ़त कंसोल से आगे निकलने वाली है', ha: 'GTA VI, a Xbox da PlayStation kawai; ana sa ran wasannin waya za su fi na’urorin wasa girma' } } ] },
     { id: 'share', title: { en: 'Who leads?', zh: '谁领先？', hi: 'कौन आगे है?', ha: 'Wa ke kan gaba?' }, charts: [
       { h: { en: 'Share of gaming revenue, latest full year', zh: '游戏收入份额（最近一个完整年度）', hi: 'गेमिंग कमाई में हिस्सा, पिछला पूरा साल', ha: 'Kason kuɗin shigar wasanni, cikakkiyar shekarar ƙarshe' },
         bars: [['Sony', 'ps', 45.6], ['Microsoft', 'xbox', 31.9], ['Nintendo', 'switch', 22.5]],
@@ -158,6 +203,12 @@
       { h: { en: 'Share of current consoles shipped', zh: '当代主机出货量份额', hi: 'मौजूदा कंसोल की खेप में हिस्सा', ha: 'Kason na’urorin wasa na yanzu da aka tura' },
         bars: [['PS5', 'ps', 60.7], ['Xbox Series X|S', 'xbox', 22.9], ['Switch 2', 'switch', 16.3]],
         p: { en: 'Estimate. Switch 2 launched in 2025; PS5 and Xbox Series in 2020.', zh: '估计值。Switch 2 于2025年发售；PS5 和 Xbox Series 于2020年发售。', hi: 'अनुमान। Switch 2 2025 में आया; PS5 और Xbox Series 2020 में।', ha: 'Ƙiyasi. An fitar da Switch 2 a 2025; PS5 da Xbox Series a 2020.' } } ] },
+    // The closing (K23 on the slides): phone: closing-1, -2, -3 step through its three lines.
+    { id: 'closing', title: { en: 'In conclusion', zh: '总结', hi: 'निष्कर्ष', ha: 'A ƙarshe' }, lines: [
+      { en: '…so in conclusion', zh: '……总而言之', hi: '…तो निष्कर्ष में', ha: '…don haka a ƙarshe' },
+      { en: 'Any questions?', zh: '有什么问题吗？', hi: 'कोई सवाल?', ha: 'Akwai tambayoyi?' },
+      { en: 'Thank you', zh: '谢谢', hi: 'धन्यवाद', ha: 'Na gode' } ],
+      thanks: { en: 'Thank you for following along on your phone.', zh: '感谢您用手机一路跟随。', hi: 'फ़ोन पर साथ चलने के लिए धन्यवाद।', ha: 'Na gode da kuka bi mu ta wayarku.' } },
   ];
   const HTML_LANG = { en: 'en', zh: 'zh-Hans', hi: 'hi', ha: 'ha' };
   const $ = (id) => document.getElementById(id);
@@ -165,13 +216,17 @@
   const logo = (n) => (n ? CONSOLES.svg(n).outerHTML : '');
   let lang = 'en', state = { now: 'welcome', seen: ['welcome'] }, freshUntil = 0, shown = null;
   // "sony-platform-2" means: section sony-platform, card 2 is the one being talked about. A plain id shows the section with no card picked.
-  const split = (id) => { const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: +m[2] } : { id, step: 0 }; };
+  // An id that is itself a section wins first, so "microsoft-1" is that page, and "microsoft-1-2" is its card 2.
+  const split = (id) => { if (SECTIONS.some((s) => s.id === id)) return { id, step: 0 }; const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: +m[2] } : { id, step: 0 }; };
 
   function sectionHTML(s, l, step = 0) {
     const t = T[l];
     if (s.id === 'welcome') return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><div class="cards">` +
       [['ps', 'Sony', 'sony'], ['xbox', 'Microsoft', 'microsoft'], ['switch', 'Nintendo', 'nintendo']]
         .map(([g, n, k]) => `<div class="card"><span>${logo(g)}</span><div><b>${n}</b><small>${esc(t[k])}</small></div></div>`).join('') + '</div>';
+    if (s.lines) { const k = Math.min(s.lines.length, Math.max(1, step));   // the closing: one line at a time, the maker logos under it
+      return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1>` + (k === s.lines.length ? `<p class="sub">${esc(L(s.thanks, l))}</p>` : '') +
+        `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`; }
     let h = `<h2>${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.title, l))}</h2>`;
     if (s.stats) h += '<div class="stats">' + s.stats.map((x, i) => { const on = step === i + 1;
       return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}>${on ? `<span class="here">${esc(t.here)}</span>` : ''}<div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
@@ -191,7 +246,7 @@
     $('earlier').hidden = !past.length;
     const open = new Set([...document.querySelectorAll('#past details[open]')].map((d) => d.dataset.id));
     $('past').innerHTML = past.reverse().map((s) => `<details data-id="${s.id}"${open.has(s.id) ? ' open' : ''}><summary>${esc(s.id === 'welcome' ? t.title : L(s.title, l))}</summary><div>${sectionHTML(s, l)}</div></details>`).join('');
-    $('more').hidden = SECTIONS.every((s) => seen.has(s.id));
+    $('more').hidden = cur.id === 'closing' || SECTIONS.every((s) => seen.has(s.id));
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
     $('status').lastElementChild.textContent = $('status').classList.contains('on') ? t.live : t.connecting;
   }
