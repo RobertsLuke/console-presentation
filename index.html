@@ -47,13 +47,12 @@
   .chart p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
   /* Calm changes: a card step only fades that card's highlight in (nothing is rebuilt, nothing moves); every space is kept */
   .stat { transition: opacity .4s ease-out, box-shadow .4s ease-out, border-color .4s ease-out, background-color .4s ease-out; }
-  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); background: #e8f2fd; }
-  .stat.on .v { color: var(--focus); }   /* PlayStation blue, as on the card slides */
-  @media (prefers-color-scheme: dark) { .stat.on { background: #0d1c2e; } }
-  .stat.dim { opacity: .5; }
-  .here { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; background: var(--focus); border-radius: 99px; padding: 2px 9px; margin-bottom: 8px; opacity: 0; transition: opacity .4s ease-out; }
-  .stat.on .here { opacity: 1; }   /* the label's line is always there on card pages, so lighting a card never pushes the others down */
-  @media (prefers-color-scheme: dark) { .here { color: #050505; } }
+  .stat.dim { opacity: .55; }
+  /* The card being talked about: only an outline, one for the whole page, that glides to the next card (no label, no pop, nothing that calls the eye back) */
+  .stats { position: relative; }
+  .mark { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 14px; box-shadow: 0 0 0 2px var(--focus); pointer-events: none; opacity: 0;
+    transition: transform .5s cubic-bezier(.25, .8, .25, 1), height .5s cubic-bezier(.25, .8, .25, 1), opacity .4s ease-out; }
+  .mark.on { opacity: 1; } .mark.jump { transition: opacity .4s ease-out; }
   .now { animation: arrive .5s ease both; }
   @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .freshslot { height: 34px; }   /* "Just now" has its own space, so it fades away after 20 s without moving anything */
@@ -74,7 +73,7 @@
   #words.swap, #words.leave { opacity: 0; transition: opacity .2s ease-in; }
   #words.enter { opacity: 0; transition: none; } #words.enter #now { transform: translateY(10px); transition: none; }
   @media (prefers-reduced-motion: reduce) { #words { transition: opacity .25s linear; } #now, #words.enter #now { transform: none; transition: none; }
-    .stat, .here { transition: opacity .25s linear; } .fresh { animation: none; } }
+    .stat { transition: opacity .25s linear; } .mark, .mark.jump { transition: opacity .25s linear; } .fresh { animation: none; } }
 </style>
 </head>
 <body>
@@ -105,18 +104,18 @@
     en: { choose: 'Choose your language', host: 'Digital Business · the console industry', title: 'Welcome to our presentation',
       sub: 'Sony, Microsoft and Nintendo: how three companies compete for the living room.', sony: 'Maker of PlayStation', microsoft: 'Maker of Xbox',
       nintendo: 'Maker of the Nintendo Switch', doc: 'Welcome · console presentation', live: 'Live', connecting: 'Connecting…', earlier: 'Earlier in the talk',
-      more: 'More facts will appear here as we present. You can put your phone down until then.', official: 'Official figure', est: 'Estimate', fresh: 'Just now', here: 'Talking about this now' },
+      more: 'More facts will appear here as we present. You can put your phone down until then.', official: 'Official figure', est: 'Estimate', fresh: 'Just now' },
     zh: { choose: '选择语言', host: '数字商务 · 游戏主机行业', title: '欢迎观看我们的演示', sub: '索尼、微软和任天堂：三家公司如何争夺客厅。',
       sony: 'PlayStation 的制造商', microsoft: 'Xbox 的制造商', nintendo: 'Nintendo Switch 的制造商', doc: '欢迎 · 游戏主机演示', live: '同步中', connecting: '正在连接…',
-      earlier: '前面的内容', more: '我们讲解时，更多数据会出现在这里。在那之前，您可以先放下手机。', official: '官方数据', est: '估计值', fresh: '刚刚更新', here: '正在讲这一点' },
+      earlier: '前面的内容', more: '我们讲解时，更多数据会出现在这里。在那之前，您可以先放下手机。', official: '官方数据', est: '估计值', fresh: '刚刚更新' },
     hi: { choose: 'अपनी भाषा चुनें', host: 'डिजिटल बिज़नेस · कंसोल उद्योग', title: 'हमारी प्रस्तुति में आपका स्वागत है',
       sub: 'सोनी, माइक्रोसॉफ्ट और निनटेंडो: तीन कंपनियाँ लिविंग रूम के लिए कैसे प्रतिस्पर्धा करती हैं।', sony: 'PlayStation के निर्माता', microsoft: 'Xbox के निर्माता',
       nintendo: 'Nintendo Switch के निर्माता', doc: 'स्वागत · कंसोल प्रस्तुति', live: 'लाइव', connecting: 'जुड़ रहा है…', earlier: 'प्रस्तुति में पहले',
-      more: 'जैसे-जैसे हम प्रस्तुत करेंगे, और तथ्य यहाँ दिखेंगे। तब तक आप अपना फ़ोन रख सकते हैं।', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', fresh: 'अभी-अभी', here: 'अभी इसी पर बात हो रही है' },
+      more: 'जैसे-जैसे हम प्रस्तुत करेंगे, और तथ्य यहाँ दिखेंगे। तब तक आप अपना फ़ोन रख सकते हैं।', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', fresh: 'अभी-अभी' },
     ha: { choose: 'Zaɓi harshenka', host: 'Kasuwancin Dijital · masana’antar na’urorin wasa', title: 'Barka da zuwa gabatarwarmu',
       sub: 'Sony, Microsoft da Nintendo: yadda kamfanoni uku ke fafatawa a falo.', sony: 'Mai ƙera PlayStation', microsoft: 'Mai ƙera Xbox',
       nintendo: 'Mai ƙera Nintendo Switch', doc: 'Barka da zuwa · gabatarwar na’urorin wasa', live: 'Kai tsaye', connecting: 'Ana haɗawa…', earlier: 'A baya a gabatarwar',
-      more: 'Ƙarin bayanai za su bayyana a nan yayin da muke gabatarwa. Kuna iya ajiye wayarku har zuwa lokacin.', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', fresh: 'Yanzu-yanzu', here: 'Muna magana a kan wannan yanzu' },
+      more: 'Ƙarin bayanai za su bayyana a nan yayin da muke gabatarwa. Kuna iya ajiye wayarku har zuwa lokacin.', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', fresh: 'Yanzu-yanzu' },
   };
   const L = (o, l) => (o && (o[l] || o.en)) || '';
   const S30 = { en: '30 Sep 2026', zh: '2026年9月30日', hi: '30 सितंबर 2026', ha: '30 ga Satumba 2026' };
@@ -238,10 +237,10 @@
       return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1><p class="sub thanks${k === s.lines.length ? ' on' : ''}">${esc(L(s.thanks, l))}</p>` +
         `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`; }
     let h = `<h2>${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.title, l))}</h2>`;
-    const row = live && s.id.includes('-');   // card pages (sony-platform, microsoft-1, …) step through their cards; the overview pages do not
+    const row = live && s.id.includes('-');   // card pages (sony-platform, microsoft-1, …) step through their cards and carry the outline
     if (s.stats) h += '<div class="stats">' + s.stats.map((x, i) => { const on = step === i + 1;
-      return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}>${row || on ? `<span class="here">${esc(t.here)}</span>` : ''}<div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
-      (x.m ? `<div class="m">${esc(L(x.m, l))}${x.ok === undefined ? '' : `<span class="tag">${esc(x.ok ? t.official : t.est)}</span>`}</div>` : '') + '</div>'; }).join('') + '</div>';
+      return `<div class="stat${step ? (on ? ' on' : ' dim') : ''}"${on ? ' aria-current="true"' : ''}><div class="v">${esc(L(x.v, l))}</div><div class="l">${esc(L(x.l, l))}</div>` +
+      (x.m ? `<div class="m">${esc(L(x.m, l))}${x.ok === undefined ? '' : `<span class="tag">${esc(x.ok ? t.official : t.est)}</span>`}</div>` : '') + '</div>'; }).join('') + (row ? '<div class="mark" aria-hidden="true"></div>' : '') + '</div>';
     if (s.charts) h += '<div class="stats">' + s.charts.map((c) => `<div class="chart"><h3>${esc(L(c.h, l))}</h3>` +
       c.bars.map(([n, g, v]) => `<div class="bar"><span>${esc(n)}</span><b>${v.toFixed(1)}%</b><div class="track"><div class="fill" style="width:${v}%;background:${CONSOLES.brand[g]}"></div></div></div>`).join('') +
       `<p>${esc(L(c.p, l))}</p></div>`).join('') + '</div>';
@@ -257,6 +256,7 @@
     const open = new Set([...document.querySelectorAll('#past details[open]')].map((d) => d.dataset.id));
     $('past').innerHTML = past.reverse().map((s) => `<details data-id="${s.id}"${open.has(s.id) ? ' open' : ''}><summary>${esc(s.id === 'welcome' ? t.title : L(s.title, l))}</summary><div>${sectionHTML(s, l)}</div></details>`).join('');
     $('more').hidden = cur.id === 'closing' || SECTIONS.every((s) => seen.has(s.id));
+    mark(at.step, false);
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
     $('status').lastElementChild.textContent = $('status').classList.contains('on') ? t.live : t.connecting;
   }
@@ -268,6 +268,15 @@
   // Calm changes: a card step only moves the highlight; a new section crossfades in at the top.
   let drawn = null, busy = false;   // drawn: the section and card on screen; busy: a section change is under way (later news waits for it)
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(step, glide) {   // put the outline round card <step> (0: no outline)
+    const m = document.querySelector('#now .mark'), c = document.querySelectorAll('#now .stat')[step - 1];
+    if (!m) return;
+    const go = () => { if (c) { m.style.transform = `translateY(${c.offsetTop}px)`; m.style.height = c.offsetHeight + 'px'; } m.classList.toggle('on', !!c); };
+    const shown = m.classList.contains('on');
+    if (glide && shown && c && still()) { m.classList.remove('on'); setTimeout(() => { m.classList.add('jump'); go(); void m.offsetWidth; m.classList.remove('jump'); }, 250); return; }
+    if (!glide || !shown) { m.classList.add('jump'); go(); void m.offsetWidth; m.classList.remove('jump'); return; }   // first appearance: fade in where it is
+    go();
+  }
   function stepTo(step) {   // light card <step> in place: nothing is redrawn, so only its highlight fades in and the others' fade out
     const cards = [...document.querySelectorAll('#now .stat')];
     cards.forEach((c, i) => { const on = step === i + 1; c.classList.toggle('on', on); c.classList.toggle('dim', !!step && !on);
@@ -279,6 +288,7 @@
       setTimeout(() => { h.textContent = L(sec.lines[k - 1], lang); if (th) th.classList.toggle('on', k === sec.lines.length); h.classList.remove('out'); }, still() ? 0 : 210);
       return;
     }
+    mark(step, true);
     const c = cards[step - 1];   // scroll only if that card is not already in view, and only as far as needed
     if (c) { const r = c.getBoundingClientRect(); if (r.top < 8 || r.bottom > innerHeight - 8) c.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); }
   }
