@@ -277,6 +277,8 @@
     if (!glide || !shown) { m.classList.add('jump'); go(); void m.offsetWidth; m.classList.remove('jump'); return; }   // first appearance: fade in where it is
     go();
   }
+  const refit = () => { const m = document.querySelector('#now .mark'); if (m && m.classList.contains('on')) { m.classList.add('jump'); mark(drawn ? drawn.step : 0, false); } };
+  addEventListener('resize', refit); if (document.fonts) document.fonts.ready.then(refit);   // a turned phone or a late font changes the cards' size: the outline follows, without gliding
   function stepTo(step) {   // light card <step> in place: nothing is redrawn, so only its highlight fades in and the others' fade out
     const cards = [...document.querySelectorAll('#now .stat')];
     cards.forEach((c, i) => { const on = step === i + 1; c.classList.toggle('on', on); c.classList.toggle('dim', !!step && !on);
