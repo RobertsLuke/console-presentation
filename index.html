@@ -45,8 +45,10 @@
   .bar .track { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 6px; } .bar b { font-variant-numeric: tabular-nums; }
   .chart p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
-  .stat { transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease, transform .35s ease; }
-  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); transform: scale(1.015); }
+  .stat { transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease, background-color .35s ease, transform .35s ease; }
+  .stat.on { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus), var(--shadow); transform: scale(1.015); background: #e8f2fd; }
+  .stat.on .v { color: var(--focus); }   /* PlayStation blue, as on the card slides */
+  @media (prefers-color-scheme: dark) { .stat.on { background: #0d1c2e; } }
   .stat.dim { opacity: .5; }
   .here { display: inline-block; font-size: 12px; font-weight: 600; color: #fff; background: var(--focus); border-radius: 99px; padding: 2px 9px; margin-bottom: 8px; }
   @media (prefers-color-scheme: dark) { .here { color: #050505; } }
