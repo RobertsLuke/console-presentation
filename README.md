@@ -1,7 +1,7 @@
 # Console presentation: phone companion
 
 The page behind the QR code in our Digital Business presentation on Sony, Microsoft and Nintendo.
-Pick a language (Mandarin, English, Hindi or Hausa); facts and figures then appear on your phone as the talk reaches them.
+Pick a language (Mandarin, English, Hindi or Hausa), then tap a maker to read its facts and figures at your own pace; Back (or the phone's back gesture) returns to the start. The conclusion has its own page.
 
-No sign-in, no cookies, no tracking. The page sends only the language you picked, so the presenters can see how many phones are following in each language. Nothing is stored.
+The page never moves by itself and does not follow the talk. No sign-in, no cookies, no tracking, no connection to anything: the language choice stays on the phone.
 Mandarin, Hindi and Hausa text is a draft.
