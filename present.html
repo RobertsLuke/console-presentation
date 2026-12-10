@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Presenter remote · console presentation</title>
-<!-- The presenters' remote: tap a section to put it on everyone's phone. Open it once as present.html#key=<the presenter key>;
+<!-- The presenters' remote: tap a page to put it on everyone's phone. Open it once as present.html#key=<the presenter key>;
      the key is then kept on this device only and wiped from the address bar. Without the key the buttons do nothing. -->
 <style>
   :root { color-scheme: light dark; --bg: #fff; --ink: #0a0a0a; --muted: #525252; --panel: #fff; --line: #e5e5e5; --on: #16a34a;
@@ -37,14 +37,20 @@
 <script>
 'use strict';
 {
-  const IDS = [['welcome', 'Welcome'], ['sony', 'Sony · PlayStation'], ['microsoft', 'Microsoft · Xbox'], ['nintendo', 'Nintendo · Switch'], ['share', 'Who leads?']];
+  // The deck's pages, in order (10 Dec: the phones follow page by page, not slide by slide or click by click).
+  const IDS = [['welcome', 'Welcome'], ['sony', 'First up: PlayStation'], ['sony-platform', 'PlayStation · Platform'], ['sony-ecrm', 'PlayStation · e-CRM'],
+    ['sony-valuechain', 'PlayStation · Value chain'], ['microsoft', 'Next up: Microsoft'], ['microsoft-1', 'Microsoft · page 1'], ['microsoft-2', 'Microsoft · page 2'],
+    ['microsoft-3', 'Microsoft · page 3'], ['nintendo', 'And what about Nintendo'], ['nintendo-1', 'Nintendo · page 1'], ['nintendo-2', 'Nintendo · page 2'],
+    ['nintendo-3', 'Nintendo · page 3'], ['closing', 'Closing']];
+  const page = (id) => IDS.some(([x]) => x === id) ? id : String(id || '').replace(/-[1-9]$/, '');   // an older card id (microsoft-1-2) is its page
   const $ = (id) => document.getElementById(id);
   const m = location.hash.match(/key=([^&]+)/);
   if (m) { try { localStorage.setItem('presenterKey', decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, '', location.pathname); }
   let key = ''; try { key = localStorage.getItem('presenterKey') || ''; } catch (e) {}
   let st = { now: 'welcome', seen: ['welcome'], phones: 0 }, live = false, note = '';
   const draw = () => {
-    $('list').innerHTML = IDS.map(([id, name], i) => `<button data-id="${id}" class="${st.now === id ? 'now' : ''}">${i + 1}. ${name}<small>${st.now === id ? 'on phones now' : st.seen.includes(id) ? 'unlocked' : ''}</small></button>`).join('');
+    const now = page(st.now), seen = (st.seen || []).map(page);
+    $('list').innerHTML = IDS.map(([id, name], i) => `<button data-id="${id}" class="${now === id ? 'now' : ''}">${i + 1}. ${name}<small>${now === id ? 'on phones now' : seen.includes(id) ? 'unlocked' : ''}</small></button>`).join('');
     const phones = st.phones || 0, L = st.langs || {};
     $('info').innerHTML = (key ? '' : '<span class="bad">No presenter key on this device: open the link with #key=… once.</span> ') +
       (live ? `${phones} phone${phones === 1 ? '' : 's'} following: 中文 ${L.zh || 0} · English ${L.en || 0} · हिन्दी ${L.hi || 0} · Hausa ${L.ha || 0}.` : 'Reconnecting…') + (note ? ` <span class="bad">${note}</span>` : '');
@@ -53,7 +59,7 @@
   const send = (body) => fetch('https://' + API + '/api/go', { method: 'POST', headers: { 'content-type': 'application/json', 'X-Key': key }, body: JSON.stringify(body) })
     .then((r) => { note = r.ok ? '' : r.status === 403 ? 'Key not accepted.' : 'Could not change it.'; return r.ok ? r.json() : null; })
     .then((s) => { if (s) st = s; draw(); }).catch(() => { note = 'No connection.'; draw(); });
-  const step = (d) => { const i = IDS.findIndex(([id]) => id === st.now), j = Math.max(0, Math.min(IDS.length - 1, i + d)); if (j !== i) send({ go: IDS[j][0] }); };
+  const step = (d) => { const i = IDS.findIndex(([id]) => id === page(st.now)), j = Math.max(0, Math.min(IDS.length - 1, i + d)); if (j !== i) send({ go: IDS[j][0] }); };
   $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) send({ go: b.dataset.id }); });
   $('next').onclick = () => step(1); $('back').onclick = () => step(-1);
   $('reset').onclick = () => { if (confirm('Send every phone back to the welcome and lock the sections again?')) send({ reset: true }); };

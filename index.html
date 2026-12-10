@@ -119,7 +119,7 @@
   };
   const L = (o, l) => (o && (o[l] || o.en)) || '';
   const S30 = { en: '30 Sep 2026', zh: '2026年9月30日', hi: '30 सितंबर 2026', ha: '30 ga Satumba 2026' };
-  // Sections, in talk order. The presenters unlock them by id (phone: <id> in the slide notes, or the remote page).
+  // Sections, in talk order: one per page of the deck. The presenters unlock them by id (phone: <id> on a page's first slide, or the remote page).
   const SECTIONS = [
     { id: 'welcome' },
     { id: 'sony', logo: 'ps', title: { en: 'Sony · PlayStation', zh: '索尼 · PlayStation', hi: 'सोनी · PlayStation', ha: 'Sony · PlayStation' }, stats: [
@@ -226,13 +226,16 @@
   let lang = 'en', state = { now: 'welcome', seen: ['welcome'] }, freshUntil = 0, shown = null;
   // "sony-platform-2" means: section sony-platform, card 2 is the one being talked about. A plain id shows the section with no card picked.
   // An id that is itself a section wins first, so "microsoft-1" is that page, and "microsoft-1-2" is its card 2.
-  const split = (id) => { if (SECTIONS.some((s) => s.id === id)) return { id, step: 0 }; const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: +m[2] } : { id, step: 0 }; };
+  // Since 10 Dec the phones follow page by page (less distracting): a card step never changes the phone, so the step is dropped here.
+  const split = (id) => { if (SECTIONS.some((s) => s.id === id)) return { id, step: 0 }; const m = /^(.+)-([1-9])$/.exec(id || ''); return m && SECTIONS.some((s) => s.id === m[1]) ? { id: m[1], step: 0 } : { id, step: 0 }; };
 
   function sectionHTML(s, l, step = 0, live = false) {   // live: the section on now, whose card pages keep a line for "Talking about this now"
     const t = T[l];
     if (s.id === 'welcome') return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><div class="cards">` +
       [['ps', 'Sony', 'sony'], ['xbox', 'Microsoft', 'microsoft'], ['switch', 'Nintendo', 'nintendo']]
         .map(([g, n, k]) => `<div class="card"><span>${logo(g)}</span><div><b>${n}</b><small>${esc(t[k])}</small></div></div>`).join('') + '</div>';
+    if (s.lines && !step) return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.title, l))}</h1><p class="sub thanks on">${esc(L(s.thanks, l))}</p>` +   // the closing as one page
+        `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`;
     if (s.lines) { const k = Math.min(s.lines.length, Math.max(1, step));   // the closing: one line at a time, the maker logos under it
       return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1><p class="sub thanks${k === s.lines.length ? ' on' : ''}">${esc(L(s.thanks, l))}</p>` +
         `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`; }
