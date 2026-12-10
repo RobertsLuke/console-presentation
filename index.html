@@ -9,7 +9,7 @@
 <!-- What the QR code on the welcome slide opens: the talk's facts in four languages, read at your own pace. Pick a language, tap a maker
      to read its pages, and go back with the Back button or the phone's back gesture. The page never moves by itself and follows nothing:
      no connection to the presenters, no tracking, no cookies (the language choice stays on the phone).
-     ?lang=zh|en|hi|ha picks a language from the link; #/sony, #/microsoft, #/nintendo and #/conclusion open a page directly. -->
+     ?lang=zh|en|hi|ha picks a language from the link; #/sony, #/microsoft and #/nintendo open a page directly. -->
 <style>
   :root { color-scheme: light dark; --bg: #ffffff; --ink: #0a0a0a; --muted: #525252; --panel: #ffffff; --line: #e5e5e5; --shadow: 0 10px 30px rgba(0, 0, 0, .08); --focus: #0070d1; --soft: #f4f4f5;
     --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
@@ -51,35 +51,35 @@
   .bar .track { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 6px; } .bar b { font-variant-numeric: tabular-nums; }
   .chart p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
-  h1.closing { font-size: clamp(40px, 12vw, 56px); margin: 18px 0 16px; }
-  .logos.closing { gap: 22px; margin: 8px 0 28px; } .logos.closing span { height: 34px; }
-  .points { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 12px; }   /* the group's conclusion, as on the closing slide */
-  .points li { font-size: 19px; line-height: 1.35; padding-left: 18px; position: relative; } .points li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .points b { font-weight: 700; } .points .nin { color: #E60012; } .points .xbox { color: #107C10; } .points .ps { color: #0070D1; } .points li > span { color: var(--ink); }
-  @media (prefers-color-scheme: dark) { .points .nin { color: #ff5a6a; } .points .xbox { color: #4cc24c; } .points .ps { color: #4da3ff; } }
-  /* The app: home (welcome, language, the three makers, the conclusion) and one page per maker */
+  /* The app: home (welcome, language, the three makers) and one page per maker; the language can be changed on every page */
   .go { display: grid; gap: 12px; margin: 0 0 26px; }
   .go a { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; color: #fff; text-decoration: none; background: var(--c); box-shadow: var(--shadow); min-height: 84px; }
   .go a:active { transform: scale(.985); } .go a:focus-visible, .back:focus-visible, .next:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .go .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 9px; }
   .go .ic svg { width: 100%; height: 100%; } .go b { display: block; font-size: 21px; line-height: 1.2; } .go small { display: block; font-size: 15px; opacity: .9; }
   .go .arr { margin-left: auto; font-size: 26px; opacity: .85; }
-  .go a.end { --c: var(--panel); color: var(--ink); border: 1px solid var(--line); } .go a.end .ic { background: var(--soft); gap: 3px; padding: 8px 6px; }
   .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel);
     color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; box-shadow: var(--shadow); }
   .part { padding-top: 26px; margin-top: 8px; border-top: 1px solid var(--line); } .part:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
   .next { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 8px; padding: 18px; border-radius: 16px; color: #fff; background: var(--c);
     text-decoration: none; font-weight: 600; font-size: 18px; box-shadow: var(--shadow); } .next small { display: block; font-weight: 500; font-size: 14px; opacity: .9; }
   .next.end { --c: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+  .top .right { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+  .top.stick { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: -10px 0 12px; }   /* maker pages: Back and the language stay in reach */
+  .mini { position: relative; } .mini select { min-height: 44px; width: auto; max-width: 168px; padding: 8px 34px 8px 14px; border-radius: 99px; font: 600 15px/1.2 var(--font); }
+  .mini::after { content: ""; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
   #words { transition: opacity .2s ease-out; } #words.swap { opacity: 0; transition: opacity .15s ease-in; }
   @media (prefers-reduced-motion: reduce) { #words, #words.swap { transition: none; } .go a:active { transform: none; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <div class="logos" aria-hidden="true"><span data-logo="ps"></span><span data-logo="xbox"></span><span data-logo="switch"></span></div>
-    <button class="back" id="back" type="button" hidden><span aria-hidden="true">←</span> <span data-t="back"></span></button>
+  <div class="top" id="top">
+    <div class="logos" id="toplogos" aria-hidden="true"><span data-logo="ps"></span><span data-logo="xbox"></span><span data-logo="switch"></span></div>
+    <div class="right" id="bar" hidden>
+      <button class="back" id="back" type="button"><span aria-hidden="true">←</span> <span data-t="back"></span></button>
+      <div class="mini"><select id="lang2"></select></div>
+    </div>
   </div>
   <div id="pick"><label class="pick" for="lang" data-t="choose">Choose your language</label>
   <div class="select"><select id="lang">
@@ -98,15 +98,15 @@
   const T = {
     en: { choose: 'Choose your language', host: 'Digital Business · the console industry', title: 'Welcome to our presentation',
       sub: 'Sony, Microsoft and Nintendo: how three companies compete for the living room.', sony: 'Maker of PlayStation', microsoft: 'Maker of Xbox',
-      nintendo: 'Maker of the Nintendo Switch', doc: 'Welcome · console presentation', official: 'Official figure', est: 'Estimate', back: 'Back', read: 'Tap to read', conclusion: 'Conclusion', concl: 'Our three takeaways', next: 'Next', home: 'Back to the start' },
+      nintendo: 'Maker of the Nintendo Switch', doc: 'Welcome · console presentation', official: 'Official figure', est: 'Estimate', back: 'Back', read: 'Tap to read', next: 'Next', home: 'Back to the start' },
     zh: { choose: '选择语言', host: '数字商务 · 游戏主机行业', title: '欢迎观看我们的演示', sub: '索尼、微软和任天堂：三家公司如何争夺客厅。',
-      sony: 'PlayStation 的制造商', microsoft: 'Xbox 的制造商', nintendo: 'Nintendo Switch 的制造商', doc: '欢迎 · 游戏主机演示', official: '官方数据', est: '估计值', back: '返回', read: '点按阅读', conclusion: '总结', concl: '我们的三点结论', next: '下一个', home: '回到首页' },
+      sony: 'PlayStation 的制造商', microsoft: 'Xbox 的制造商', nintendo: 'Nintendo Switch 的制造商', doc: '欢迎 · 游戏主机演示', official: '官方数据', est: '估计值', back: '返回', read: '点按阅读', next: '下一个', home: '回到首页' },
     hi: { choose: 'अपनी भाषा चुनें', host: 'डिजिटल बिज़नेस · कंसोल उद्योग', title: 'हमारी प्रस्तुति में आपका स्वागत है',
       sub: 'सोनी, माइक्रोसॉफ्ट और निनटेंडो: तीन कंपनियाँ लिविंग रूम के लिए कैसे प्रतिस्पर्धा करती हैं।', sony: 'PlayStation के निर्माता', microsoft: 'Xbox के निर्माता',
-      nintendo: 'Nintendo Switch के निर्माता', doc: 'स्वागत · कंसोल प्रस्तुति', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', back: 'वापस', read: 'पढ़ने के लिए टैप करें', conclusion: 'निष्कर्ष', concl: 'हमारे तीन मुख्य निष्कर्ष', next: 'अगला', home: 'शुरुआत पर वापस' },
+      nintendo: 'Nintendo Switch के निर्माता', doc: 'स्वागत · कंसोल प्रस्तुति', official: 'आधिकारिक आँकड़ा', est: 'अनुमान', back: 'वापस', read: 'पढ़ने के लिए टैप करें', next: 'अगला', home: 'शुरुआत पर वापस' },
     ha: { choose: 'Zaɓi harshenka', host: 'Kasuwancin Dijital · masana’antar na’urorin wasa', title: 'Barka da zuwa gabatarwarmu',
       sub: 'Sony, Microsoft da Nintendo: yadda kamfanoni uku ke fafatawa a falo.', sony: 'Mai ƙera PlayStation', microsoft: 'Mai ƙera Xbox',
-      nintendo: 'Mai ƙera Nintendo Switch', doc: 'Barka da zuwa · gabatarwar na’urorin wasa', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', back: 'Koma', read: 'Taɓa don karantawa', conclusion: 'A ƙarshe', concl: 'Manyan abubuwa uku da muka koya', next: 'Na gaba', home: 'Koma farko' },
+      nintendo: 'Mai ƙera Nintendo Switch', doc: 'Barka da zuwa · gabatarwar na’urorin wasa', official: 'Alƙaluman hukuma', est: 'Ƙiyasi', back: 'Koma', read: 'Taɓa don karantawa', next: 'Na gaba', home: 'Koma farko' },
   };
   const L = (o, l) => (o && (o[l] || o.en)) || '';
   const S30 = { en: '30 Sep 2026', zh: '2026年9月30日', hi: '30 सितंबर 2026', ha: '30 ga Satumba 2026' };
@@ -168,24 +168,13 @@
       { h: { en: 'Share of current consoles shipped', zh: '当代主机出货量份额', hi: 'मौजूदा कंसोल की खेप में हिस्सा', ha: 'Kason na’urorin wasa na yanzu da aka tura' },
         bars: [['PS5', 'ps', 60.7], ['Xbox Series X|S', 'xbox', 22.9], ['Switch 2', 'switch', 16.3]],
         p: { en: 'Estimate. Switch 2 launched in 2025; PS5 and Xbox Series in 2020.', zh: '估计值。Switch 2 于2025年发售；PS5 和 Xbox Series 于2020年发售。', hi: 'अनुमान। Switch 2 2025 में आया; PS5 और Xbox Series 2020 में।', ha: 'Ƙiyasi. An fitar da Switch 2 a 2025; PS5 da Xbox Series a 2020.' } } ] },
-    // The closing (K23 on the slides): the conclusion page shows its title, the group's three points and the thanks.
-    { id: 'closing', title: { en: 'In conclusion', zh: '总结', hi: 'निष्कर्ष', ha: 'A ƙarshe' }, lines: [
-      { en: '…so in conclusion', zh: '……总而言之', hi: '…तो निष्कर्ष में', ha: '…don haka a ƙarshe' },
-      { en: 'Any questions?', zh: '有什么问题吗？', hi: 'कोई सवाल?', ha: 'Akwai tambayoyi?' },
-      { en: 'Thank you', zh: '谢谢', hi: 'धन्यवाद', ha: 'Na gode' } ],
-      // the group's conclusion (their whiteboard, 10 Dec), the three points of the closing slide; zh, hi, ha are draft translations for a speaker to check
-      points: [
-        { who: 'Nintendo', c: 'nin', en: 'Blue Ocean effective BUT 20 years ago', zh: '蓝海战略有效，但那是20年前', hi: 'ब्लू ओशन (Blue Ocean) कारगर, लेकिन 20 साल पहले', ha: 'Blue Ocean ya yi tasiri AMMA shekaru 20 da suka wuce' },
-        { who: 'Xbox', c: 'xbox', en: 'Effective use of platforms but low gain', zh: '平台运用有效，但收益低', hi: 'प्लेटफ़ॉर्म का असरदार उपयोग, लेकिन कम लाभ', ha: 'Amfani mai tasiri da dandamali amma riba kaɗan' },
-        { who: 'PS', c: 'ps', en: 'Dominance + digital strength', zh: '主导地位 + 数字化优势', hi: 'दबदबा + डिजिटल ताकत', ha: 'Rinjaye + ƙarfin dijital' } ],
-      thanks: { en: 'Thank you for following along on your phone.', zh: '感谢您用手机一路跟随。', hi: 'फ़ोन पर साथ चलने के लिए धन्यवाद।', ha: 'Na gode da kuka bi mu ta wayarku.' } },
   ];
   const HTML_LANG = { en: 'en', zh: 'zh-Hans', hi: 'hi', ha: 'ha' };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const logo = (n) => (n ? CONSOLES.svg(n).outerHTML : '');
   const sec = (id) => SECTIONS.find((s) => s.id === id);
-  // The three makers in talk order, each with its sections (landing first, then its pages); then the conclusion.
+  // The three makers in talk order, each with its sections (landing first, then its pages).
   const MAKERS = [{ id: 'sony', g: 'ps', name: 'Sony', parts: ['sony', 'sony-platform', 'sony-ecrm', 'sony-valuechain'] },
                   { id: 'microsoft', g: 'xbox', name: 'Microsoft', parts: ['microsoft', 'microsoft-1', 'microsoft-2', 'microsoft-3'] },
                   { id: 'nintendo', g: 'switch', name: 'Nintendo', parts: ['nintendo', 'nintendo-1', 'nintendo-2', 'nintendo-3'] }];
@@ -193,9 +182,6 @@
 
   function sectionHTML(s, l) {
     const t = T[l];
-    const points = (s) => s.points ? `<ul class="points">${s.points.map((q) => `<li class="${q.c}"><b>${esc(q.who)}:</b> <span>${esc(L(q, l))}</span></li>`).join('')}</ul>` : '';
-    if (s.lines) return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.title, l))}</h1>${points(s)}<p class="sub thanks">${esc(L(s.thanks, l))}</p>` +   // the conclusion
-        `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`;
     const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // **…** in the group's stat lines
     let h = s.kick ? `<p class="kick">${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.kick, l))}</p>` + (s.title ? `<h2>${esc(L(s.title, l))}</h2>` : '')
       : `<h2>${s.logo ? `<span aria-hidden="true">${logo(s.logo)}</span>` : ''}${esc(L(s.title, l))}</h2>`;
@@ -210,26 +196,25 @@
   function homeHTML(l) {
     const t = T[l];
     return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><nav class="go">` +
-      MAKERS.map((m) => card('#/' + m.id, '', ` style="--c:${CONSOLES.brand[m.g]}"`, logo(m.g), m.name, t[m.id])).join('') +
-      card('#/conclusion', 'end', '', ['ps', 'xbox', 'switch'].map(logo).join(''), t.conclusion, t.concl) + '</nav>';
+      MAKERS.map((m) => card('#/' + m.id, '', ` style="--c:${CONSOLES.brand[m.g]}"`, logo(m.g), m.name, t[m.id])).join('') + '</nav>';
   }
   function makerHTML(m, l) {
     const t = T[l], k = MAKERS.indexOf(m), nx = MAKERS[k + 1];
     return m.parts.map((id) => `<section class="part">${sectionHTML(sec(id), l)}</section>`).join('') +
       (nx ? `<a class="next" href="#/${nx.id}" style="--c:${CONSOLES.brand[nx.g]}"><span><small>${esc(t.next)}</small>${esc(nx.name)}</span><span aria-hidden="true">›</span></a>`
-          : `<a class="next end" href="#/conclusion"><span><small>${esc(t.next)}</small>${esc(t.conclusion)}</span><span aria-hidden="true">›</span></a>`);
+          : `<a class="next end" href="#/"><span>${esc(t.home)}</span><span aria-hidden="true">›</span></a>`);
   }
-  // Pages: #/ (home), #/sony, #/microsoft, #/nintendo, #/conclusion. Taps add a history entry, so the phone's back gesture works;
+  // Pages: #/ (home), #/sony, #/microsoft, #/nintendo. Taps add a history entry, so the phone's back gesture works;
   // nothing ever changes the page except the reader.
-  const route = () => { const r = (location.hash.match(/^#\/?([a-z]*)/) || [])[1] || ''; return MAKERS.some((m) => m.id === r) || r === 'conclusion' ? r : ''; };
+  const route = () => { const r = (location.hash.match(/^#\/?([a-z]*)/) || [])[1] || ''; return MAKERS.some((m) => m.id === r) ? r : ''; };
   const homeY = { y: 0 };
   function show(keepScroll) {
     const l = lang, t = T[l], r = route(), m = MAKERS.find((x) => x.id === r);
-    $('view').innerHTML = r === '' ? homeHTML(l) : m ? makerHTML(m, l) : `<section class="part">${sectionHTML(sec('closing'), l)}</section>` +
-      `<a class="next end" href="#/"><span>${esc(t.home)}</span><span aria-hidden="true">›</span></a>`;
-    $('pick').hidden = r !== ''; $('back').hidden = r === '';
+    $('view').innerHTML = m ? makerHTML(m, l) : homeHTML(l);
+    $('pick').hidden = !!m; $('bar').hidden = !m; $('toplogos').hidden = !!m; $('top').classList.toggle('stick', !!m);   // maker pages: Back and the compact language picker in the top bar
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
-    document.title = r === '' ? t.doc : (m ? m.name : t.conclusion) + ' · ' + t.doc.split(' · ').pop();
+    document.title = m ? m.name + ' · ' + t.doc.split(' · ').pop() : t.doc;
+    $('lang2').setAttribute('aria-label', t.choose);
     if (!keepScroll) window.scrollTo(0, r === '' ? homeY.y : 0);
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -241,18 +226,25 @@
   addEventListener('popstate', () => show(false));
   addEventListener('hashchange', () => show(false));
   $('back').addEventListener('click', () => { if (history.state && history.state.app) history.back(); else { history.replaceState(null, '', '#/'); show(false); } });
+  const place = () => { const ps = [...document.querySelectorAll('#view .part')], y = scrollY + 70;   // the section under the top bar, and the fraction read
+    const k = ps.findIndex((p) => p.offsetTop + p.offsetHeight > y); return k < 0 ? null : { k, f: (y - ps[k].offsetTop) / ps[k].offsetHeight }; };
   const apply = (l, fade) => {
-    const go = () => { lang = l; document.documentElement.lang = HTML_LANG[l]; $('lang').value = l; show(true); $('words').classList.remove('swap'); };
+    const at = route() ? place() : null;
+    const go = () => { lang = l; document.documentElement.lang = HTML_LANG[l]; $('lang').value = l; $('lang2').value = l; show(true); $('words').classList.remove('swap');
+      const back = () => { const p = at && document.querySelectorAll('#view .part')[at.k]; if (p) window.scrollTo(0, Math.max(0, p.offsetTop + at.f * p.offsetHeight - 70)); };
+      back(); if (at) { requestAnimationFrame(back); if (document.fonts) document.fonts.ready.then(back); } };   // again once the new script's font has laid out
     if (fade) { $('words').classList.add('swap'); setTimeout(go, 150); } else go();
     try { localStorage.setItem('consoleLang', l); } catch (e) {}
   };
 
   for (const s of document.querySelectorAll('[data-logo]')) s.append(CONSOLES.svg(s.dataset.logo));
+  $('lang2').innerHTML = $('lang').innerHTML;   // the same four languages, written in their own script
   let start = new URLSearchParams(location.search).get('lang');
   if (!T[start]) { try { start = localStorage.getItem('consoleLang'); } catch (e) { start = null; } }
   if (!T[start]) start = (navigator.languages || [navigator.language || 'en']).map((x) => String(x).slice(0, 2).toLowerCase()).find((x) => T[x]) || 'en';
   apply(start, false); window.scrollTo(0, 0);
   $('lang').addEventListener('change', () => apply($('lang').value, true));
+  $('lang2').addEventListener('change', () => apply($('lang2').value, true));
 }
 </script>
 </body>
