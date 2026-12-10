@@ -75,6 +75,10 @@
   h1.closing.out { opacity: 0; transition: opacity .2s ease-in; }
   .sub.thanks { opacity: 0; transition: opacity .4s ease-out; } .sub.thanks.on { opacity: 1; }
   .logos.closing { gap: 22px; margin: 8px 0 28px; } .logos.closing span { height: 34px; }
+  .points { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 12px; }   /* the group's conclusion, as on the closing slide */
+  .points li { font-size: 19px; line-height: 1.35; padding-left: 18px; position: relative; } .points li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .points b { font-weight: 700; } .points .nin { color: #E60012; } .points .xbox { color: #107C10; } .points .ps { color: #0070D1; } .points li > span { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .points .nin { color: #ff5a6a; } .points .xbox { color: #4cc24c; } .points .ps { color: #4da3ff; } }
   /* A new section: the words fade out (200 ms) while the page glides to the top, the new section is drawn unseen, then fades and settles in (400 ms) */
   #words { transition: opacity .4s cubic-bezier(.2, .7, .2, 1); } #now { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
   #words.swap, #words.leave { opacity: 0; transition: opacity .2s ease-in; }
@@ -189,6 +193,11 @@
       { en: '…so in conclusion', zh: '……总而言之', hi: '…तो निष्कर्ष में', ha: '…don haka a ƙarshe' },
       { en: 'Any questions?', zh: '有什么问题吗？', hi: 'कोई सवाल?', ha: 'Akwai tambayoyi?' },
       { en: 'Thank you', zh: '谢谢', hi: 'धन्यवाद', ha: 'Na gode' } ],
+      // the group's conclusion (their whiteboard, 10 Dec), the three points of the closing slide; zh, hi, ha are draft translations for a speaker to check
+      points: [
+        { who: 'Nintendo', c: 'nin', en: 'Blue Ocean effective BUT 20 years ago', zh: '蓝海战略有效，但那是20年前', hi: 'ब्लू ओशन (Blue Ocean) कारगर, लेकिन 20 साल पहले', ha: 'Blue Ocean ya yi tasiri AMMA shekaru 20 da suka wuce' },
+        { who: 'Xbox', c: 'xbox', en: 'Effective use of platforms but low gain', zh: '平台运用有效，但收益低', hi: 'प्लेटफ़ॉर्म का असरदार उपयोग, लेकिन कम लाभ', ha: 'Amfani mai tasiri da dandamali amma riba kaɗan' },
+        { who: 'PS', c: 'ps', en: 'Dominance + digital strength', zh: '主导地位 + 数字化优势', hi: 'दबदबा + डिजिटल ताकत', ha: 'Rinjaye + ƙarfin dijital' } ],
       thanks: { en: 'Thank you for following along on your phone.', zh: '感谢您用手机一路跟随。', hi: 'फ़ोन पर साथ चलने के लिए धन्यवाद।', ha: 'Na gode da kuka bi mu ta wayarku.' } },
   ];
   const HTML_LANG = { en: 'en', zh: 'zh-Hans', hi: 'hi', ha: 'ha' };
@@ -206,7 +215,8 @@
     if (s.id === 'welcome') return `<p class="host">${esc(t.host)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p><div class="cards">` +
       [['ps', 'Sony', 'sony'], ['xbox', 'Microsoft', 'microsoft'], ['switch', 'Nintendo', 'nintendo']]
         .map(([g, n, k]) => `<div class="card"><span>${logo(g)}</span><div><b>${n}</b><small>${esc(t[k])}</small></div></div>`).join('') + '</div>';
-    if (s.lines && !step) return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.title, l))}</h1><p class="sub thanks on">${esc(L(s.thanks, l))}</p>` +   // the closing as one page
+    const points = (s) => s.points ? `<ul class="points">${s.points.map((q) => `<li class="${q.c}"><b>${esc(q.who)}:</b> <span>${esc(L(q, l))}</span></li>`).join('')}</ul>` : '';
+    if (s.lines && !step) return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.title, l))}</h1>${points(s)}<p class="sub thanks on">${esc(L(s.thanks, l))}</p>` +   // the closing as one page
         `<div class="logos closing" aria-hidden="true">${['ps', 'xbox', 'switch'].map((g) => `<span>${logo(g)}</span>`).join('')}</div>`;
     if (s.lines) { const k = Math.min(s.lines.length, Math.max(1, step));   // the closing: one line at a time, the maker logos under it
       return `<p class="host">${esc(t.host)}</p><h1 class="closing">${esc(L(s.lines[k - 1], l))}</h1><p class="sub thanks${k === s.lines.length ? ' on' : ''}">${esc(L(s.thanks, l))}</p>` +
